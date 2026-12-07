@@ -6,7 +6,7 @@
 ![TestNG](https://img.shields.io/badge/TestNG-7.10-red)
 ![Maven](https://img.shields.io/badge/build-Maven-C71A36)
 
-An end-to-end UI test automation framework for **[OrangeHRM](https://opensource-demo.orangehrmlive.com)**, the open-source HR management system. It covers seven modules with **27 test cases (33 runs including data-driven cases)** and runs headless in GitHub Actions on every push, with an HTML report and failure screenshots.
+An end-to-end UI test automation framework for **[OrangeHRM](https://opensource-demo.orangehrmlive.com)**, the open-source HR management system. It covers seven modules with **27 test cases (32 runs including data-driven cases)** and runs headless in GitHub Actions on every push, with an HTML report and failure screenshots.
 
 > Built as a portfolio project to show how I design maintainable test automation: clean page objects, explicit waits, data-driven tests, parallel runs, and CI that produces reports a reviewer can actually read.
 
@@ -30,7 +30,7 @@ An end-to-end UI test automation framework for **[OrangeHRM](https://opensource-
 | Module | What is verified | Tests |
 |---|---|---|
 | **Login** | Valid login, 4 data-driven invalid logins (incl. SQL-injection string), required-field validation, logout, protected-page redirect | 5 (8 runs) |
-| **Forgot password** | Reset confirmation, cancel flow, required username | 3 |
+| **Forgot password** | Reset request reaches the outcome screen, cancel flow, required username | 3 |
 | **Dashboard** | Core widgets, all modules in side menu, live menu search, signed-in user | 4 |
 | **PIM** | Add employee, data-driven employee creation, mandatory-name validation, search by Id, update personal details (persisted after reload), delete employee | 6 (8 runs) |
 | **Admin** | Search user by username, filter by role, "No Records Found" for unknown user, module routing | 4 |
