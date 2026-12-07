@@ -17,7 +17,7 @@ public class SideMenu extends BasePage {
 
     public void open(String module) {
         step("Open module: " + module);
-        click(By.xpath("//span[contains(@class,'oxd-main-menu-item--name') and normalize-space()='" + module + "']"));
+        click(By.xpath("//span[contains(@class,'oxd-main-menu-item--name') and normalize-space()=" + xpathLiteral(module) + "]"));
         waitForLoader();
     }
 
