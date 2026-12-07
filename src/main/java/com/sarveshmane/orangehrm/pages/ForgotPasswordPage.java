@@ -23,6 +23,12 @@ public class ForgotPasswordPage extends BasePage {
         return text(TITLE);
     }
 
+    /** Title on the page shown after submitting a request (waits for the request form to go away). */
+    public String getOutcomeTitle() {
+        wait.until(d -> !d.getCurrentUrl().contains("requestPasswordResetCode"));
+        return text(TITLE);
+    }
+
     public ForgotPasswordPage requestReset(String username) {
         step("Request a password reset for '" + username + "'");
         type(USERNAME, username);
