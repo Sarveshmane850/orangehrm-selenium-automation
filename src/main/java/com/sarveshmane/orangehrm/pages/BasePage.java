@@ -108,16 +108,30 @@ public abstract class BasePage {
 
     /** Input that belongs to a form label, e.g. inputByLabel("Employee Id"). */
     protected By inputByLabel(String label) {
-        return By.xpath("//label[normalize-space()='" + label + "']"
+        return By.xpath("//label[normalize-space()=" + xpathLiteral(label) + "]"
                 + "/ancestor::div[contains(concat(' ', normalize-space(@class), ' '), ' oxd-input-group ')]//input");
     }
 
     /** Opens an OrangeHRM custom select by its label and picks an option. */
     protected void selectOption(String label, String option) {
-        click(By.xpath("//label[normalize-space()='" + label + "']"
+        click(By.xpath("//label[normalize-space()=" + xpathLiteral(label) + "]"
                 + "/ancestor::div[contains(concat(' ', normalize-space(@class), ' '), ' oxd-input-group ')]"
                 + "//div[contains(@class,'oxd-select-text')]"));
-        click(By.xpath("//div[@role='listbox']//div[@role='option'][normalize-space()='" + option + "']"));
+        click(By.xpath("//div[@role='listbox']//div[@role='option'][normalize-space()=" + xpathLiteral(option) + "]"));
+    }
+
+    /**
+     * Quotes text safely for XPath, including values with apostrophes
+     * such as "Driver's License Number".
+     */
+    protected static String xpathLiteral(String text) {
+        if (!text.contains("'")) {
+            return "'" + text + "'";
+        }
+        if (!text.contains("\"")) {
+            return "\"" + text + "\"";
+        }
+        return "concat('" + text.replace("'", "', \"'\", '") + "')";
     }
 
     /** Waits for the spinner to appear briefly (if it does) and then disappear. */
