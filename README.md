@@ -6,7 +6,7 @@
 ![TestNG](https://img.shields.io/badge/TestNG-7.10-red)
 ![Maven](https://img.shields.io/badge/build-Maven-C71A36)
 
-An end-to-end UI test automation framework for **[OrangeHRM](https://opensource-demo.orangehrmlive.com)**, the open-source HR management system. It covers seven modules with **27 test cases (32 runs including data-driven cases)** and runs headless in GitHub Actions on every push, with an HTML report and failure screenshots.
+An end-to-end UI test automation framework for **[OrangeHRM](https://opensource-demo.orangehrmlive.com)**, the open-source HR management system. It covers seven modules with **27 test cases (32 runs including data-driven cases)** and runs headless in GitHub Actions on every push, with an HTML report and a screenshot of every test.
 
 > Built as a portfolio project to show how I design maintainable test automation: clean page objects, explicit waits, data-driven tests, parallel runs, and CI that produces reports a reviewer can actually read.
 
@@ -19,7 +19,7 @@ An end-to-end UI test automation framework for **[OrangeHRM](https://opensource-
 - **Thread-safe parallel execution** with `ThreadLocal` WebDriver (two test classes run at a time in regression).
 - **Data-driven tests** from JSON files (invalid logins, employee records): add cases without touching code.
 - **Config precedence:** `-D` JVM property → environment variable → `config.properties`. Switch browser, headless mode or URL from the command line or CI.
-- **Rich reporting:** Extent Spark HTML report with steps, categories, environment info, and embedded screenshots on failure. PNG copies and Log4j2 logs are kept as CI artifacts.
+- **Rich reporting:** Extent Spark HTML report with steps, categories, environment info, and an embedded end-of-test screenshot for every test (or failures only, via `screenshot.mode`). PNG copies and Log4j2 logs are kept as CI artifacts.
 - **Self-cleaning, independent tests:** a fresh browser per test, and unique generated data so tests never clash on the shared demo site.
 - **Retry for flaky infrastructure:** one automatic retry absorbs the public demo server's occasional slowness (configurable).
 - **Cross-browser:** Chrome, Firefox and Edge, with drivers resolved automatically by Selenium Manager.
@@ -109,7 +109,7 @@ After a run, open **`reports/OrangeHRM-Test-Report.html`**. It contains:
 
 - pass/fail per test with the steps performed (e.g. *"Search employees by Id: 512345678"*),
 - grouping by `smoke` / `regression` tags and environment details,
-- an embedded screenshot of the browser at the moment any test failed.
+- an embedded screenshot of the browser at the end of every test, showing the failure point when a test fails. Set `screenshot.mode=failure` (or `-Dscreenshot.mode=failure`) to keep only failure screenshots.
 
 Screenshots are also saved under `reports/screenshots/`, and the full log is in `logs/automation.log`. In GitHub Actions, all three are uploaded as the **test-report** artifact, and the run summary shows a pass/fail table.
 
@@ -126,7 +126,7 @@ Screenshots are also saved under `reports/screenshots/`, and the full log is in 
 
 ## Note on the demo site
 
-Tests run against OrangeHRM's **public demo** using the credentials it publishes on its login page (`Admin` / `admin123`). The demo is reset periodically and shared by many people, so an occasional failure can come from the environment rather than the framework. That's what the retry and the failure screenshots are for.
+Tests run against OrangeHRM's **public demo** using the credentials it publishes on its login page (`Admin` / `admin123`). The demo is reset periodically and shared by many people, so an occasional failure can come from the environment rather than the framework. That's what the retry and the screenshots are for.
 
 ## Author
 
