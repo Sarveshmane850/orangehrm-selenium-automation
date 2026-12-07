@@ -16,7 +16,7 @@ import org.testng.annotations.BeforeMethod;
 /** Starts a fresh browser for every test and closes it afterwards, so tests stay independent. */
 public abstract class BaseTest {
 
-    public static final String SCREENSHOT_ATTRIBUTE = "failureScreenshot";
+    public static final String SCREENSHOT_ATTRIBUTE = "screenshot";
 
     protected final Logger log = LogManager.getLogger(getClass());
 
@@ -28,13 +28,22 @@ public abstract class BaseTest {
 
     @AfterMethod(alwaysRun = true)
     public void closeBrowser(ITestResult result) {
-        if (result.getStatus() == ITestResult.FAILURE && DriverManager.hasDriver()
+        if (needsScreenshot(result) && DriverManager.hasDriver()
                 && result.getAttribute(SCREENSHOT_ATTRIBUTE) == null) {
             // Capture before quitting, in case the listener runs after this method.
             result.setAttribute(SCREENSHOT_ATTRIBUTE,
                     ScreenshotUtils.capture(DriverManager.getDriver(), result.getMethod().getMethodName()));
         }
         DriverManager.quitDriver();
+    }
+
+    /** Failures always get a screenshot; passed tests too when screenshot.mode=always. */
+    public static boolean needsScreenshot(ITestResult result) {
+        return switch (result.getStatus()) {
+            case ITestResult.FAILURE -> true;
+            case ITestResult.SUCCESS -> "always".equalsIgnoreCase(ConfigReader.get("screenshot.mode"));
+            default -> false;
+        };
     }
 
     protected WebDriver driver() {
