@@ -19,6 +19,11 @@ on:
         options: [chrome, firefox, edge]
         default: chrome
 
+# A newer push cancels a run that is still going, so only the latest commit is tested.
+concurrency:
+  group: ui-tests-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   test:
     name: ${{ inputs.suite || 'regression.xml' }} on ${{ inputs.browser || 'chrome' }}
