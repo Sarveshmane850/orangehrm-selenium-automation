@@ -13,7 +13,7 @@ import org.testng.ITestContext;
 import org.testng.ITestListener;
 import org.testng.ITestResult;
 
-/** Builds the Extent report: one node per test, steps, and a screenshot on every failure. */
+/** Builds the Extent report: one node per test, steps, and screenshots (every failure, or every test). */
 public class TestListener implements ITestListener {
 
     private static final Logger LOG = LogManager.getLogger(TestListener.class);
@@ -31,8 +31,15 @@ public class TestListener implements ITestListener {
 
     @Override
     public void onTestSuccess(ITestResult result) {
-        ExtentTestManager.getTest().pass("Passed");
-        LOG.info("✔ {}", result.getMethod().getMethodName());
+        String name = result.getMethod().getMethodName();
+        String base64 = BaseTest.needsScreenshot(result) ? screenshotFor(result, name) : null;
+        ExtentTest test = ExtentTestManager.getTest();
+        if (base64 != null) {
+            test.pass("Passed", MediaEntityBuilder.createScreenCaptureFromBase64String(base64, name).build());
+        } else {
+            test.pass("Passed");
+        }
+        LOG.info("✔ {}", name);
         ExtentTestManager.removeTest();
     }
 
@@ -41,12 +48,7 @@ public class TestListener implements ITestListener {
         String name = result.getMethod().getMethodName();
         LOG.error("✘ {}: {}", name, result.getThrowable() == null ? "" : result.getThrowable().getMessage());
 
-        Object stored = result.getAttribute(BaseTest.SCREENSHOT_ATTRIBUTE);
-        String base64 = stored instanceof String s ? s : null;
-        if (base64 == null && DriverManager.hasDriver()) {
-            base64 = ScreenshotUtils.capture(DriverManager.getDriver(), name);
-            result.setAttribute(BaseTest.SCREENSHOT_ATTRIBUTE, base64);
-        }
+        String base64 = screenshotFor(result, name);
 
         ExtentTest test = ExtentTestManager.getTest();
         if (base64 != null) {
@@ -55,6 +57,20 @@ public class TestListener implements ITestListener {
             test.fail(result.getThrowable());
         }
         ExtentTestManager.removeTest();
+    }
+
+    /** Reuses the screenshot BaseTest took, or takes one now if the browser is still open. */
+    private static String screenshotFor(ITestResult result, String name) {
+        Object stored = result.getAttribute(BaseTest.SCREENSHOT_ATTRIBUTE);
+        if (stored instanceof String s) {
+            return s;
+        }
+        if (!DriverManager.hasDriver()) {
+            return null;
+        }
+        String base64 = ScreenshotUtils.capture(DriverManager.getDriver(), name);
+        result.setAttribute(BaseTest.SCREENSHOT_ATTRIBUTE, base64);
+        return base64;
     }
 
     @Override
