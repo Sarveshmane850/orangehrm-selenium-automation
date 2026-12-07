@@ -13,8 +13,9 @@ public class DataTable extends BasePage {
     private static final By HEADER_CELLS = By.cssSelector(".oxd-table-header .oxd-table-header-cell");
     private static final By ROWS = By.cssSelector(".oxd-table-body .oxd-table-card");
     private static final By CELLS = By.cssSelector(".oxd-table-cell");
+    /** "(3) Records Found" / "(1) Record Found" / "No Records Found", wherever the page places it. */
     private static final By RECORDS_LABEL = By.xpath(
-            "//div[contains(@class,'orangehrm-horizontal-padding')]//span[contains(normalize-space(),'Record')]");
+            "//span[contains(normalize-space(),'Record') and contains(normalize-space(),'Found')]");
 
     public DataTable(WebDriver driver) {
         super(driver);
