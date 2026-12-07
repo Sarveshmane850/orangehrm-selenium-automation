@@ -1,0 +1,6 @@
+[
+  { "case": "Wrong password",            "username": "Admin",            "password": "wrong-pass-123", "expected": "Invalid credentials" },
+  { "case": "Unknown user",              "username": "no.such.user.qa",  "password": "admin123",       "expected": "Invalid credentials" },
+  { "case": "Password is case-sensitive","username": "Admin",            "password": "ADMIN123",       "expected": "Invalid credentials" },
+  { "case": "SQL injection attempt",     "username": "' OR '1'='1",      "password": "' OR '1'='1",    "expected": "Invalid credentials" }
+]

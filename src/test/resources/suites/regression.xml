@@ -1,0 +1,24 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<!-- Full regression: every module, two test classes at a time. -->
+<suite name="OrangeHRM Regression" parallel="classes" thread-count="2" verbose="1">
+    <listeners>
+        <listener class-name="com.sarveshmane.orangehrm.listeners.TestListener"/>
+        <listener class-name="com.sarveshmane.orangehrm.listeners.RetryTransformer"/>
+    </listeners>
+    <test name="Regression">
+        <groups>
+            <run>
+                <include name="regression"/>
+            </run>
+        </groups>
+        <classes>
+            <class name="com.sarveshmane.orangehrm.tests.LoginTests"/>
+            <class name="com.sarveshmane.orangehrm.tests.ForgotPasswordTests"/>
+            <class name="com.sarveshmane.orangehrm.tests.DashboardTests"/>
+            <class name="com.sarveshmane.orangehrm.tests.PimTests"/>
+            <class name="com.sarveshmane.orangehrm.tests.AdminTests"/>
+            <class name="com.sarveshmane.orangehrm.tests.LeaveTests"/>
+            <class name="com.sarveshmane.orangehrm.tests.MyInfoTests"/>
+        </classes>
+    </test>
+</suite>
